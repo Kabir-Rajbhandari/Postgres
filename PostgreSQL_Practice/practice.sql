@@ -1,14 +1,40 @@
-
--- create database:
 CREATE DATABASE my_database;
 
+\c my_database;
 
--- use the specific database:
+
+\l database;
+
+SELECT VERSION();
+
+SELECT datname FROM pg_database;
+
+SELECT current_database();
 
 
--- Drop an existing database 'employee'
-DROP DATABASE postgres with (force);
+\current postgres;
 
--- checks where connection is established and the port number and version of the database server
-SELECT current_database(), inet_server_port(), version();
 
+
+CREATE TABLE studentInfo(
+    ROLL_NO SERIAL PRIMARY KEY,
+    NAME VARCHAR (30) NOT NULL,
+    AGE INT NOT NULL,
+    EMAIL TEXT UNIQUE NOT NULL,
+    ADDRESS VARCHAR (50) NOT NULL
+);
+
+SELECT * FROM studentInfo;
+
+INSERT INTO studentinfo (name, age, email, address)
+    VALUES('JOHN DOE', 16, 'doejohn123@gmail.com', 'California, USA');
+
+INSERT INTO studentinfo (name, age, email, address)
+    VALUES ('Ram Sharma', 20, 'sharma2026ram@gmail.com', 'Chitwan, Nepal'),
+           ('Shree Pandey', 17, 'shree2083pandey@yahoo.com', 'Pokhara, Nepal');
+
+drop table studentinfo;
+
+
+
+select * from studentinfo where age >= 18;
