@@ -51,3 +51,48 @@ PostgreSQL is a SQL database which basically organize data in a structure way.
 
 ![Flow Concept](./assets/flow.jpg)
 
+##### Phase 2
+- CRUD operations
+
+##### Phase 3
+- Appropriate Data Type
+- Constraints
+
+#### Data Types
+- SQL have multiple datatypes which include:
+  - Numeric Data Types
+  - Character/String Data Types
+  - Boolean Type
+  - Date and Time Type
+
+- Numeric Data Types
+  - SMALLINT [2 bytes integer (-32768 to 32767) {age}]
+  - INTEGER / INT [4 bytes integer (-2B to 2B) {quantity}]
+  - BIGINT [8 bytes integer {views}]
+  - DECIMAL (P,S)/ NUMERIC (P,S) [Exact precision {price}]
+  - REAL [4 byte floating point {rating}]
+  - DOUBLE PRECISION [8-byte floating point]
+  - SERIAL [Auto-increment integer]
+
+- Character/String Data Types
+  - CHAR(n) [Fixed-length string (pads with space) {code}] => code char(4), if values are put in it ('op') but it stores like this way 'op--'[- => space] 1-o,2-p,--3,--4 as we added the limit of 4, but in Varchar only uses the values not added any other space or anything
+  - VARCHAR(n) [Variable-length string (limit n chars) {email}]
+  - TEXT [unlimited-length string {bio,description}]
+
+- Boolean Type
+  - BOOLEAN [TRUE, FALSE, NULL {is_active}]  
+
+- Date and Time Type
+  - DATE [Only Date (2026-12-04) {DOB}]
+  - TIME [Only Time (13:15:12) {login_time}]
+  - TIMESTAMPTZ [With timezone {event_at}]
+  - INTERVAL [Time difference {duration}]
+
+#### Constraints
+- PRIMARY KEY [Uniquely identifies each row {ID}]
+- NOT NULL [Column must have a value {name}]
+- UNIQUE [No duplicate values allowed {email}]
+- DEFAULT [Provides default value if none {created_at TIMESTAMP DEFAULT now()}]
+- CHECK [Validates values {age INT CHECK (age > 16)}]
+- FOREIGN KEY [Links one table to anohter]
+
