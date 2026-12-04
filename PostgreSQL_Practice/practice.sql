@@ -60,3 +60,115 @@ drop table studentinfo;
 
 -- Select query, where clause
 select * from studentinfo where age >= 18;
+
+
+-- DDL (DATA DEFINITION LANGUAGE)
+-- DML (DATA MANIPULATION LANGUAGE)
+-- DQL (DATA QUERY LANGUAGE)
+
+
+CREATE TABLE employee(
+  employee_ID SERIAL PRIMARY KEY,
+  employee_Name VARCHAR (50) NOT NULL,
+  employee_Age INT NOT NULL,
+  employee_Position VARCHAR (60) NOT NULL,
+  employee_Salary BIGINT NOT NULL,
+  employee_Email CHAR (100) UNIQUE NOT NULL
+);
+
+SELECT * FROM employee;
+-- INSERT INTO employee [()if there is no square bracket after table name while inserting then we need to pass all the values in Values () but if we passed () and then variables / columns name we need to pass value as per passed columns name before VALUES.] VALUES
+-- While inserting the values in a table use [''] single quotes only for the char,varchar,text not [""] double quotes
+INSERT INTO employee (employee_Name, employee_Age, employee_Position, employee_Salary, employee_Email)
+VALUES ('Peter', 27, 'Backend Developer', 200000, 'peter.backend@developer.com'),
+       ('John', 24, 'QA Developer', 80000, 'john.qa@developer.com'),
+       ('Ava', 28, 'UI/UX Designer',110000, 'ava.uiux@designer.com');
+
+
+-- Select specific columns data only
+-- SELECT employee_Age from employee;
+-- SELECT employee_Email from employee;
+
+SELECT employee_Name as Name from employee;
+
+-- UPDATE table data
+-- update value of the employee_Salary where the id is 2
+UPDATE employee SET employee_Salary = 90000 WHERE employee_ID = 2;
+
+SELECT * FROM employee;
+
+-- DELETE query
+DELETE FROM employee WHERE employee_ID = 3;
+
+
+-- Data Types
+/*
+Numeric Data Types
+Character/String Data Types
+Boolean Data Type
+Date and Time Data Types
+*/
+
+CREATE TABLE numeric(
+    ID SERIAL,
+    Age SMALLINT,
+    Price NUMERIC(5,2),
+    Rating REAL,
+    Quantity INT
+);
+
+SELECT * FROM numeric;
+
+-- in case of maximum bytes values numbers exceed it shows error out of range / out of field
+INSERT INTO numeric (AGE, Price, Rating, Quantity)
+VALUES (26, 111.01, 3.798465132, 6),
+       (30, 222.02, 4.89764513298, 8);
+
+
+-- Using Constraints:
+
+CREATE TABLE mart(
+    id SERIAL PRIMARY KEY,
+    product_Name VARCHAR (100) NOT NULL,
+    product_Price NUMERIC (5,2) NOT NULL CHECK (product_Price > 500.00),
+    product_SerialNo CHAR(4) NOT NULL UNIQUE,
+    product_Category VARCHAR (20) DEFAULT 'Mart Product' NOT NULL
+);
+
+SELECT * FROM mart;
+
+INSERT INTO mart (product_Name, product_Price, product_SerialNo, product_Category)
+VALUES ('Monitor', 999.00, '240Y', 'Electronics'),
+       ('CPU', 999.00, 'ASUS','Hardware');
+
+-- default value checking
+INSERT INTO mart(product_Name, product_Price, product_SerialNo)
+VALUES ('Keyboard', 899.78, 'Key1');
+
+
+-- exercise:
+CREATE TABLE products(
+    -- Serial
+    product_id SERIAL PRIMARY KEY,
+    -- String
+    name VARCHAR (50) NOT NULL,
+    -- String
+    sku_code CHAR (8) UNIQUE NOT NULL,
+    -- Number
+    price NUMERIC(10,2) CHECK (price >= 0) NOT NULL,
+    -- Check & Number
+    stock_quantity INTEGER CHECK (stock_quantity >= 0),
+    -- Boolean
+    is_Available BOOLEAN DEFAULT TRUE,
+    -- NOT NULL
+    category TEXT NOT NULL,
+    -- DATE current_date
+    added_on DATE DEFAULT current_date,
+    -- TIMESTAMP now()
+    last_Update TIMESTAMP DEFAULT now()
+);
+
+
+SELECT * FROM products;
+
+DROP TABLE products;
