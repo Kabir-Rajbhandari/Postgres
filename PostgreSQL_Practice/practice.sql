@@ -172,3 +172,14 @@ CREATE TABLE products(
 SELECT * FROM products;
 
 DROP TABLE products;
+
+
+
+INSERT INTO products (name, sku_code, price, stock_quantity, is_Available, category)
+VALUES ('Iphone', 'IPHONE01', 200000, 6, true, 'Mobile Phone'),
+       ('Wireless Mouse', 'WM123456', 699.99, 17, true, 'Electronics'),
+       ('Bluetooth Speaker', 'BS234567', 1599.00, 25, true, 'Electronics'),
+       ('Laptop Stand', 'LS345678', 599.00, 11, false,'Accessories');
+
+
+SELECT * FROM products where is_Available = false;
