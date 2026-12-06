@@ -183,3 +183,5 @@ VALUES ('Iphone', 'IPHONE01', 200000, 6, true, 'Mobile Phone'),
 
 
 SELECT * FROM products where is_Available = false;
+
+
