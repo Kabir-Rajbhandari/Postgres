@@ -153,7 +153,8 @@ CREATE TABLE products(
     -- String
     name VARCHAR (50) NOT NULL,
     -- String
-    sku_code CHAR (8) UNIQUE NOT NULL,
+    -- CHECK (char_length(sku_code) = 8)
+    sku_code CHAR (8) UNIQUE NOT NULL ,
     -- Number
     price NUMERIC(10,2) CHECK (price >= 0) NOT NULL,
     -- Check & Number
@@ -184,4 +185,6 @@ VALUES ('Iphone', 'IPHONE01', 200000, 6, true, 'Mobile Phone'),
 
 SELECT * FROM products where is_Available = false;
 
+
+-- CHAR (8) it always store in 8 bit whether the value is below 8 bit or not so we need to check the CHAR data via check constraints, check (char_length(sku_code) = 8) it's check the sku_code value
 
