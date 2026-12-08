@@ -188,3 +188,31 @@ SELECT * FROM products where is_Available = false;
 
 -- CHAR (8) it always store in 8 bit whether the value is below 8 bit or not so we need to check the CHAR data via check constraints, check (char_length(sku_code) = 8) it's check the sku_code value
 
+-- Clauses and Operators and Aggregation functions
+
+/*
+    - Clauses are mainly used for querying the data and are kind of building blocks even all are using them from the start.
+    i.e.
+    SELECT - Choose which columns to display
+    FROM - Specify the table
+    WHERE - Filter rows based on condition
+    GROUP BY - Group rows for aggregation
+    HAVING - Filter aggregated groups (use after GROUP BY)
+    ORDER BY - Sort the result in ascending or descending order
+    LIMIT - Limit the number of rows returned
+    AS - Rename columns or tables temporarily (aliasing)
+    DISTINCT - Return only unique/distinct values
+*/
+
+-- question 1: Show the name and price of all products
+-- SELECT clause
+SELECT name, price from products;
+
+-- question 2: Show all the products where the category is 'Electronics'
+-- WHERE clause
+SELECT * FROM products WHERE category = 'Electronics';
+
+-- question 3: Group products by category. Show each category once.
+-- GROUP BY clause
+-- SELECT category FROM products WHERE price  >= 0 GROUP BY category;
+
