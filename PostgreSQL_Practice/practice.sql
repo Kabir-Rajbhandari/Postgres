@@ -215,4 +215,9 @@ SELECT * FROM products WHERE category = 'Electronics';
 -- question 3: Group products by category. Show each category once.
 -- GROUP BY clause
 -- SELECT category FROM products WHERE price  >= 0 GROUP BY category;
+SELECT category FROM products GROUP BY category;
 
+
+-- question 4:
+
+SELECT category, count(*) from products GROUP BY category HAVING count(*) > 1;
