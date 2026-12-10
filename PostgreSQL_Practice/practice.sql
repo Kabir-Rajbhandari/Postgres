@@ -221,3 +221,18 @@ SELECT category FROM products GROUP BY category;
 -- question 4:
 
 SELECT category, count(*) from products GROUP BY category HAVING count(*) > 1;
+
+-- question 5: sort by price in ascending order
+-- ORDER BY
+-- defualt ascending order
+-- and for descending order, use the keyword (Desc)
+SELECT * FROM products ORDER BY price DESC;
+
+-- AS clause
+-- valid syntax
+-- limit clause 2
+SELECT name as Item_Name, price as Item_Price from products limit 2;
+
+-- distinct clause
+SELECT category from products;
+SELECT DISTINCT category from products;
