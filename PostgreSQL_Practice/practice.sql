@@ -236,3 +236,24 @@ SELECT name as Item_Name, price as Item_Price from products limit 2;
 -- distinct clause
 SELECT category from products;
 SELECT DISTINCT category from products;
+
+
+-- Clauses with operators
+-- SELECT, FROM, WHERE, ORDER BY, GROUP BY, LIMIT, DISTINCT ..
+-- These are primarily used to select and view data from the table, but sometimes, just selecting is not enough
+
+-- We want to make our selections more powerful i.e.:
+-- That's where operators and aggregation functions come into play.
+
+-- Clauses with operators: Some of the basic operators are:
+-- -Comparison (=, !=, <, >, <=, >=)
+-- -Range (BETWEEN)
+-- -Set (IN)
+-- -Pattern (LIKE)
+-- Logical (AND, OR, NOT)
+-- NULL and !NULL
+
+
+SELECT * FROM products;
+SELECT * FROM products WHERE category = 'Electronics';
+SELECT * FROM products WHERE price > 1000;
