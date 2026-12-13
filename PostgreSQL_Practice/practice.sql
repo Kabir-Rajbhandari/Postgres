@@ -250,10 +250,38 @@ SELECT DISTINCT category from products;
 -- -Range (BETWEEN)
 -- -Set (IN)
 -- -Pattern (LIKE)
--- Logical (AND, OR, NOT)
+-- Logical (AND [Must need to be TRUE to execute], OR [Anyone can be TRUE to execute], NOT [true=false // false = true])
 -- NULL and !NULL
 
 
 SELECT * FROM products;
 SELECT * FROM products WHERE category = 'Electronics';
 SELECT * FROM products WHERE price > 1000;
+
+
+-- particular range BETWEEN
+-- same process via logical operator
+-- select * from products where price > 200 and price < 1000;
+SELECT * FROM products WHERE price BETWEEN 200 AND 1000;
+
+-- checking the multiple data via IN
+-- can also be done using or operator
+-- select * from products where category = 'Electronics' or category = 'Accessories' or so on..
+SELECT * FROM products WHERE category IN ('Electronics', 'Accessories');
+
+
+-- pattern search
+-- search from the very first letter need the Alphabet letter and then rest will handle via '%' ==> starts with
+-- similarly to vice-versa if searching from the last %then the letter or anything i.e. ==> ends with
+-- middle data one % anything % ===> match from the middle
+-- use _ => underscore to specify the first letter could be anything after that it must be this and then %
+select * from products where sku_code like 'BS%'; -- start with
+select * from products where sku_code like '%1'; -- ends with
+select * from products where sku_code like '%2%'; -- match from the middle one
+-- this will check the first 2 letter could be anything but the 3rd one must be 1 and rest will be anything
+select * from products where sku_code like '__1%';
+
+
+select * from products where category != 'Electronics';
+
+select * from products where NOT (category = 'Accessories');
