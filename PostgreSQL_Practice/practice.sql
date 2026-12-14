@@ -285,3 +285,6 @@ select * from products where sku_code like '__1%';
 select * from products where category != 'Electronics';
 
 select * from products where NOT (category = 'Accessories');
+
+
+SELECT * FROM products WHERE not (is_Available = True);
