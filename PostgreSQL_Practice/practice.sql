@@ -288,3 +288,7 @@ select * from products where NOT (category = 'Accessories');
 
 
 SELECT * FROM products WHERE not (is_Available = True);
+
+-- aggregation functions: Aggregation functions are used to summarize data. Instead of looking at every single row, use these functions to get overall insights (min/max value in a column)
+
+
