@@ -96,3 +96,10 @@ PostgreSQL is a SQL database which basically organize data in a structure way.
 - CHECK [Validates values {age INT CHECK (age > 16)}]
 - FOREIGN KEY [Links one table to anohter]
 
+
+### Aggregation Functions
+- COUNT() ==> Count number of rows
+- SUM() ==> Add numeric values
+- AVG() ==> Calculate average
+- MIN() ==> Find smallest value
+- MAX() ==> Find highest value
