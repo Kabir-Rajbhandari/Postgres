@@ -103,3 +103,24 @@ PostgreSQL is a SQL database which basically organize data in a structure way.
 - AVG() ==> Calculate average
 - MIN() ==> Find smallest value
 - MAX() ==> Find highest value
+
+### ALTER
+- ALTER statement used to add, update, delete data/columns in a table
+- ALTER TABLE <tblName> ALTER column <colName> TYPE <dataType>
+- ALTER TABLE <tblName> ADD <colName> ..
+- ALTER TABLE DROP COLUMN <colName>
+- UPDATE <tblName> SET <colName> = '' where <conditions>
+
+
+### TRUNCATE
+- basically clear all the data of a table
+- TRUNCATE TABLE <tblName>
+
+### String Functions
+- String functions in PostgreSQL are used to manipulate text data such as names, categories, etc.
+- It help for:
+  - Clean text
+  - Extract parts of a string
+  - Convert cases
+  - Replace or remove characters, so on.
+- SUBSTR()/SUBSTRING(), LEFT(), RIGHT(), UPPER(), LOWER(), LENGTH(), CONCAT(), CONCAT_WS(), TRIM(), REPLACE()

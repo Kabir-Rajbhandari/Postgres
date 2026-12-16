@@ -339,3 +339,55 @@ select category, max(price) as max_price from products group by category;
 
 select distinct upper(category) as upper_Category from products
     order by upper_Category desc;
+
+
+-- String functions
+-- First set of functions are upper, lower and length function.
+-- UPPER(), LOWER(), LENGTH()
+
+-- upper ()
+SELECT upper(name) as UpperForm_Name from products where category = 'Accessories';
+
+-- lower ()
+SELECT lower(category) as LowerCase_Category from products where product_id = 3;
+
+-- length ()
+SELECT length(name) from products;
+SELECT LENGTH(sku_code) from products;
+
+
+-- substring: it is used to extract some portion from string, substring (text, location, length)
+-- starts from 1
+SELECT name, SUBSTR(sku_code,1,4) from products;
+-- the 7 determines the starting point and the 3 determines the length (pick 3 character from 7[7,8,9]= WOR)
+select lower(substring('HELLO WORLD', 7,3));
+
+-- LEFT() & RIGHT() both have the use case similar to substring, --> Get <n> leftmost and rightmost elements
+
+SELECT * FROM products;
+SELECT LEFT(name, 3) from products;
+SELECT RIGHT(sku_code, 3) from products;
+
+
+SELECT * FROM products;
+-- CONCAT(): joins two strings together
+-- CONCAT_WS() contact with separator
+SELECT concat(name, category) from products;
+
+SELECT CONCAT(name,' ',category) as concatString from products;
+
+SELECT CONCAT_WS('-', name, category, sku_code) as concat_ws_all from products;
+
+-- TRIM() and REPLACE()
+-- trim(): this function will remove all the spaces from the string.
+-- replace(): this function will replace anything want
+
+-- need to tell the colName other-wise shows error
+SELECT replace(sku_code, left(sku_code,2), 'OG') from products;
+
+SELECT name, left(sku_code,2) as alphaSKU from products;
+
+select trim(sku_code) from products;
+
+-- remove the blank spaces from the string
+select trim('   PostgreSQL   ');

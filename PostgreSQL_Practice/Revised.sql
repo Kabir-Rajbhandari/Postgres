@@ -45,7 +45,7 @@ ALTER TABLE employee ADD e_code CHAR(4) NOT NULL DEFAULT 'E--0';
 UPDATE employee SET bonus = 10.999 WHERE id = 4;
 
 -- DROP statement
--- now removing the particular existing columns from a table, use DROP COLUMN statement..
+-- now removing the particular existing columns from a table, use DROP COLUMN statement
 -- delete the column
 -- ALTER TABLE <tblName> DROP COLUMN <colName>;
 ALTER TABLE employee DROP COLUMN e_code;
@@ -57,7 +57,7 @@ DELETE FROM employee WHERE id = 2;
 
 -- delete all data from table
 -- shows warning !!! (Clear all the existing data)
-DELETE FROM employee;
+-- DELETE FROM employee;
 
 
 -- truncate statement
@@ -84,7 +84,7 @@ SELECT * FROM employee;
 
 SELECT * FROM employee ORDER BY salary;
 
-ALTER SEQUENCE employee_id_seq RESTART WITH 1;
+ALTER SEQUENCE employee_seq_id restart with 1;
 
 -- inserting data
 
@@ -102,3 +102,4 @@ VALUES ('Maria', 'Female', '1993-04-23',  130590, 11.858, false, 'Finance');
 INSERT INTO employee (firstName, gender, startDate, lastLogin, salary, bonus, seniorManagement, team) VALUES ('Jerry', 'Male', '2005-04-03', now(), 138705, 9.34,true, 'Finance'),                                               ('Larry', 'Male', current_date, now(), 101004, 1.389, true, 'Client Services'),
                                                                                                              ('Ruby', 'Female', current_date, now(), 65476, 10.012, true, 'Product'),
                                                                                                              ('Angela', 'Female', '2005-11-22', '02:05:20', 95570, 18.523, true, 'Engineering');
+
