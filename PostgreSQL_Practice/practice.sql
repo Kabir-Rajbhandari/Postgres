@@ -174,8 +174,6 @@ SELECT * FROM products;
 
 DROP TABLE products;
 
-
-
 INSERT INTO products (name, sku_code, price, stock_quantity, is_Available, category)
 VALUES ('Iphone', 'IPHONE01', 200000, 6, true, 'Mobile Phone'),
        ('Wireless Mouse', 'WM123456', 699.99, 17, true, 'Electronics'),
@@ -291,4 +289,53 @@ SELECT * FROM products WHERE not (is_Available = True);
 
 -- aggregation functions: Aggregation functions are used to summarize data. Instead of looking at every single row, use these functions to get overall insights (min/max value in a column)
 
+-- shows number of rows(data) in a table..
+SELECT COUNT (product_id) from products;
+SELECT * FROM products;
 
+-- sum()
+SELECT SUM(price) AS toalSum_Price from products;
+
+
+select sum(price) as sum_Electornics from products where category = 'Electronics';
+
+-- min()
+select min(price) as min_price from products;
+
+-- max()
+select max(price) as max_price from products;
+
+
+-- solving !!!
+
+-- display name and price of the cheapest product (subquery)
+select name, price from products
+where price = (select min(price) from products);
+
+
+-- find average price of products
+-- round function for decimal point
+select  round(avg(price),2) as average_price from products
+-- where category in ('Home & Kitchen', 'Fitness');
+where category in ('Electronics');
+
+select round(avg(price),2) as average_price from products
+where category in ('Electronics', 'Accessories');
+
+-- show product names and stock quantity where the product is available, stock is more than 5, and price is not equal to 500..
+
+select name, stock_quantity from products where is_Available = true AND stock_quantity > 5 AND NOT (price = 500);
+
+
+-- most expensive product in each category (name and price)
+
+select name, price from products
+where price =
+      (select max(price) as most_expensive_products from products
+        group by category);
+
+select category, max(price) as max_price from products group by category;
+
+
+select distinct upper(category) as upper_Category from products
+    order by upper_Category desc;
