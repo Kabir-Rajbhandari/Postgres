@@ -391,3 +391,4 @@ select trim(sku_code) from products;
 
 -- remove the blank spaces from the string
 select trim('   PostgreSQL   ');
+

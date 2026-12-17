@@ -50,7 +50,24 @@ UPDATE employee SET bonus = 10.999 WHERE id = 4;
 -- ALTER TABLE <tblName> DROP COLUMN <colName>;
 ALTER TABLE employee DROP COLUMN e_code;
 
+-- RENAME A TABLE
+-- ALTER TABLE employee RENAME TO employee_details;
 
+SELECT * FROM employee;
+-- RENAME STATEMENT
+    ALTER TABLE employee RENAME column firstName TO userName;
+
+-- SET DEFAULT
+    ALTER TABLE employee ALTER COLUMN bonus SET DEFAULT 1.000;
+
+-- REMOVE DEFAULT
+    ALTER TABLE employee ALTER COLUMN bonus DROP DEFAULT;
+
+-- ADD CONSTRAINT
+-- ALTER TABLE employee ADD CONSTRAINT startDate check (startDate = now());
+
+-- DROP CONSTRAINT
+--    ALTER TABLE employee DROP CONSTRAINT employee_salary_check; -- remove the check constraint from the existing column
 -- DELETE statement
 -- delete specific row from a table
 DELETE FROM employee WHERE id = 2;
