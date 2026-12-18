@@ -392,3 +392,6 @@ select trim(sku_code) from products;
 -- remove the blank spaces from the string
 select trim('   PostgreSQL   ');
 
+-- CASE
+-- -> CASE is a conditional expression in SQL that works like an if-else or switch statement. It lets you return different values based on different conditions - all within the single query.
+
