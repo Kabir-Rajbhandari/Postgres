@@ -395,3 +395,6 @@ select trim('   PostgreSQL   ');
 -- CASE
 -- -> CASE is a conditional expression in SQL that works like an if-else or switch statement. It lets you return different values based on different conditions - all within the single query.
 
+
+select price from products where price = (SELECT min(price) as MinPriceElectronics from products where category = 'Electronics');
+
