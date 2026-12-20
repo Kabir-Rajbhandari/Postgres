@@ -119,4 +119,5 @@ VALUES ('Maria', 'Female', '1993-04-23',  130590, 11.858, false, 'Finance');
 INSERT INTO employee (firstName, gender, startDate, lastLogin, salary, bonus, seniorManagement, team) VALUES ('Jerry', 'Male', '2005-04-03', now(), 138705, 9.34,true, 'Finance'),                                               ('Larry', 'Male', current_date, now(), 101004, 1.389, true, 'Client Services'),
                                                                                                              ('Ruby', 'Female', current_date, now(), 65476, 10.012, true, 'Product'),
                                                                                                              ('Angela', 'Female', '2005-11-22', '02:05:20', 95570, 18.523, true, 'Engineering');
+ALTER TABLE employee RENAME TO emplopyeeDetails;
 
