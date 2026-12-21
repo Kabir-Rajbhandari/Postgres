@@ -396,5 +396,53 @@ select trim('   PostgreSQL   ');
 -- -> CASE is a conditional expression in SQL that works like an if-else or switch statement. It lets you return different values based on different conditions - all within the single query.
 
 
+-- why use CASE ?
+-- - to create custom columns on-the-fly (no changes done on main table columns)
+-- - to categorize data based on certain logic
+-- - to replace values conditionally
+-- - to handle nulls or missing values gracefully
+-- - to simplify complex logic inside SELECT queries
+
+-- syntax of CASE in SQL
+-- SELECT column1, CASE WHEN condition1 THEN result1 WHEN condition2 THEN result2 ... ELSE default_result END AS new_column_name FROM table_name;
+
+
+SELECT name, price,
+CASE WHEN (price >= 1000) THEN 'Expensive'
+--     WHEN ((price >= 500) AND (price < 1000)) THEN 'neutral'
+    WHEN price BETWEEN 500 AND 1000 THEN 'Neutral'
+    ELSE 'Cheap'
+    END AS custom_price_tag
+FROM products;
+
+
 select price from products where price = (SELECT min(price) as MinPriceElectronics from products where category = 'Electronics');
 
+-- by adding this column the value is set to be null
+ALTER TABLE products ADD COLUMN price_tag TEXT;
+
+SELECT * FROM products;
+
+-- this will update all the row (data) of the price_tag
+UPDATE products SET price_tag = (
+    CASE WHEN (price >= 1000) THEN 'Expensive'
+    WHEN price between 500 AND 1000 THEN 'Neutral'
+    ELSE 'Cheap'
+    END
+    );
+
+-- availability of stock
+select name,stock_quantity, is_Available,
+       CASE WHEN is_Available THEN 'In-Stock'
+           ELSE 'Out of stock'
+END as stock_clearance
+from products;
+
+
+-- stock status
+select name, stock_quantity, category, CASE
+    WHEN stock_quantity > 100 THEN 'HIGH STOCK'
+    WHEN stock_quantity BETWEEN 30 AND 100 THEN 'Medium Stock'
+    ELSE 'Low Stock'
+END AS stock_status
+FROM products;
