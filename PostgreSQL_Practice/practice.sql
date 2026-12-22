@@ -446,3 +446,14 @@ select name, stock_quantity, category, CASE
     ELSE 'Low Stock'
 END AS stock_status
 FROM products;
+
+
+-- Relationships & Joins
+-- In a relational database, data is stored across multiple tables, and these tables are connected through relationships.
+-- Types of relationships:
+-- One to one (1:1)
+-- One to many (1:M) -> most common
+-- many to Many (M:M): => In a m:m relationship, don't directly connect the two tables using a foreign key. Instead, create a third table (called a junction table) that breaks the m:m into two 1:M relationships.
+
+
+-- one to one relationships
