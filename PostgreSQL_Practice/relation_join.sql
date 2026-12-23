@@ -54,3 +54,105 @@ SELECT s.student_id, s.name, sp.address, sp.age, sp.phone
 from students s
     JOIN student_profiles sp
         ON s.student_id = sp.student_id;
+
+
+
+-- 1:M Relationships
+
+CREATE TABLE student_info(
+    student_id SERIAL PRIMARY KEY,
+    student_name VARCHAR (50) NOT NULL,
+    student_age INT NOT NULL CHECK ( student_age > 0),
+    address TEXT NOT NULL
+);
+
+INSERT INTO student_info (student_name, student_age, address)
+VALUES ('Akash Sharma', 15, 'Lalitpur'),
+       ('Rohan Gupta', 18, 'Bhaktapur'),
+       ('Gopal Shrestha', 14, 'Bandipur'),
+       ('Amit Mehta', 16, 'Kanchanpur');
+
+SELECT * FROM student_info;
+
+CREATE TABLE subject_marks (
+    mark_id SERIAL PRIMARY KEY,
+    student_id INT,
+    subject_name VARCHAR (50) NOT NULL,
+    marks INT NOT NULL CHECK((marks >= 0) AND (marks <= 100)),
+    FOREIGN KEY (student_id) REFERENCES  student_info (student_id)
+);
+
+SELECT * FROM subject_marks;
+
+
+INSERT INTO subject_marks (student_id, subject_name, marks)
+VALUES
+    (1, 'English', 84),
+    (1, 'Math', 88),
+    (1, 'Science', 94),
+
+    (2,'English', 80),
+    (2, 'Math', 84),
+    (2, 'Science', 74),
+
+    (3,'English', 89),
+    (3, 'Math', 83),
+    (3, 'Science', 79),
+
+    (4,'English', 97),
+    (4, 'Math', 80),
+    (4, 'Science', 71);
+
+SELECT s.student_id, s.student_name, s.student_age, m.subject_name, m.marks
+from student_info s
+INNER JOIN subject_marks m
+ON s.student_id = m.student_id;
+
+
+SELECT s.student_name, m.subject_name, m.marks
+from student_info s
+JOIN subject_marks m
+ON s.student_id = m.student_id
+WHERE student_name = 'Amit Mehta';
+
+ -- where s.student_name = 'Amit Mehta' // => returns only one row as the s.student_name contains single row of Amit Mehta only
+
+-- JOINS
+-- => JOINS are used to combine rows from two or more tables based on a related column, usually a primary key in one table and a foreign key in another.
+-- => Why use JOINS?
+-- - to merge related data spread across multiple tables.
+-- - to write meaningful real-world queries.
+
+-- Type of JOINS
+-- 1. INNER JOIN: Returns only matching rows in both tables
+-- 2. LEFT JOIN: Returns all rows from the left table, even if there's no match in the right table
+-- 3. RIGHT JOIN: Returns all rows from the right table, even if there's no match in the left table
+-- 4. FULL JOIN: Returns all rows from both tables, fills NULL for missing matches
+-- 5. CROSS JOIN: Returns cartesian product (every combination)
+
+
+ INSERT INTO student_info (student_name, student_age, address)
+ VALUES('Hari Bahadur', 19, 'Banepa');
+
+
+SELECT * FROM student_info;
+
+-- LEFT JOIN
+
+SELECT s.student_id, s.student_name, s.student_age, m.subject_name, m.marks
+from student_info s
+LEFT JOIN subject_marks m
+ON s.student_id = m.student_id;
+
+
+SELECT s.student_id, s.student_name, s.student_age, m.subject_name, m.marks
+from student_info s
+LEFT JOIN subject_marks m
+ON s.student_id = m.student_id
+WHERE student_name = 'Hari Bahadur';
+
+-- RIGHT JOIN
+SELECT s.student_name, m.subject_name, m.marks
+from student_info s
+RIGHT JOIN subject_marks m
+ON s.student_id = m.student_id;
