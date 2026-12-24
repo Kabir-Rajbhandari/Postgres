@@ -156,3 +156,13 @@ SELECT s.student_name, m.subject_name, m.marks
 from student_info s
 RIGHT JOIN subject_marks m
 ON s.student_id = m.student_id;
+
+-- FULL JOIN
+
+SELECT * FROM student_info s FULL JOIN subject_marks m
+ON s.student_id = m.student_id;
+
+
+-- CROSS JOIN
+
+SELECT * FROM student_info s CROSS JOIN subject_marks m;
