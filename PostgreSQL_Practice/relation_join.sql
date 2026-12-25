@@ -166,3 +166,73 @@ ON s.student_id = m.student_id;
 -- CROSS JOIN
 
 SELECT * FROM student_info s CROSS JOIN subject_marks m;
+
+-- Many to many relationship
+-- In a many-many relationship: one row in table A can be linked to many rows in table B, Similarly and one row in table B can be linked to many rows in table A.
+
+
+select current_database();
+
+CREATE TABLE students (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR (50)
+);
+
+INSERT INTO students
+VALUES (1, 'Hari'),
+       (2, 'Rohan'),
+       (3, 'Bhuwon');
+
+
+SELECT * FROM students;
+
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR (30)
+);
+
+INSERT INTO courses
+VALUES (1001, 'DSA'),
+       (1002, 'Backend with Python'),
+       (1003, 'UI/UX');
+
+SELECT * FROM courses;
+
+-- now many to many relationship we need to create another junction table to establish a many to many relation between two tables
+
+CREATE TABLE student_courses(
+    student_id INT,
+    course_id INT,
+    -- -> known as composite primary key: 2 primary keys are used (combination of two primary keys  of a two table)
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students (student_id),
+    FOREIGN KEY (course_id) REFERENCES courses (course_id)
+);
+
+INSERT INTO student_courses
+VALUES (1,1002),
+       (1, 1003),
+       (2, 1001),
+       (2,1003),
+       (3,1002);
+
+SELECT * FROM student_courses;
+
+
+-- -> Uses multiple joins as we have created the junction table
+SELECT s.student_name, c.course_name
+from student_courses sc
+JOIN students s
+ON sc.student_id = s.student_id
+JOIN courses c
+ON sc.course_id = c.course_id ;
+
+-- -find all the courses taken by the student named 'Hari'
+
+SELECT c.course_name, s.student_name
+from student_courses sc
+JOIN students s
+ON sc.student_id = s.student_id
+JOIN courses c
+ON sc.course_id = c.course_id
+WHERE s.student_name = 'Hari';

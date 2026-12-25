@@ -146,3 +146,5 @@ from orders o
 INNER JOIN products p
 ON o.product_id = p.product_id
 WHERE p.category = 'Fitness';
+
+SELECT * FROM products;
