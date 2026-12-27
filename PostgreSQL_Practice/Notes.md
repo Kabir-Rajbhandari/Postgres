@@ -124,3 +124,15 @@ PostgreSQL is a SQL database which basically organize data in a structure way.
   - Convert cases
   - Replace or remove characters, so on.
 - SUBSTR()/SUBSTRING(), LEFT(), RIGHT(), UPPER(), LOWER(), LENGTH(), CONCAT(), CONCAT_WS(), TRIM(), REPLACE()
+
+### RELATIONS
+- 1:1 relations
+- 1:many relations [mostly used]
+- many:many relations [not used commonly, and need junction table (3rd table)]
+
+### JOINS
+- INNER JOIN / JOIN (Default JOIN)
+- LEFT JOIN
+- RIGHT JOIN
+- FULL JOIN
+- CROSS JOIN
