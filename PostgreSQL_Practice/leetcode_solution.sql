@@ -27,6 +27,8 @@ SELECT products_id
 from products
 where low_fats = 'Y' AND recyclable = 'Y';
 
+SELECT * from products WHERE low_fats = 'N' AND recyclable = 'N';
+
 
 -- SELECT name
 -- FROM Customer
