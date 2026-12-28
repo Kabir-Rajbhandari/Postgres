@@ -1,4 +1,5 @@
-
+-- Leetcode solution:
+-- https://leetcode.com/studyplan/top-sql-50/
 CREATE DATABASE leetcode_db;
 
 select current_database();
@@ -52,4 +53,24 @@ SELECT * from products WHERE low_fats = 'N' AND recyclable = 'N';
 -- FROM Employees e
 -- LEFT JOIN EmployeeUNI u
 -- ON u.id = e.id;
+
+-- SELECT p.product_name, s.year, s.price
+-- FROM Sales s
+-- INNER JOIN Product p
+-- ON s.product_id = p.product_id
+-- ORDER BY s.year ASC;
+
+-- SELECT v.customer_id, COUNT(v.visit_id) AS count_no_trans
+-- FROM Visits v
+-- LEFT JOIN Transactions t
+-- ON v.visit_id = t.visit_id
+-- WHERE t.visit_id IS NULL
+-- GROUP BY v.customer_id
+-- ORDER BY count_no_trans;
+
+-- SELECT w1.id
+-- FROM Weather w1
+-- JOIN Weather w2
+-- ON w1.recordDate - w2.recordDate = 1
+-- WHERE w1.temperature > w2.temperature;
 
