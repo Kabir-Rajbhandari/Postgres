@@ -148,3 +148,60 @@ ON o.product_id = p.product_id
 WHERE p.category = 'Fitness';
 
 SELECT * FROM products;
+
+
+select current_database();
+
+-- VIEW
+
+CREATE VIEW product_views AS
+    SELECT product_name, category, price, is_available
+FROM products
+WHERE price >= 600;
+
+SELECT * FROM product_views;
+
+
+SELECT * FROM products;
+
+
+CREATE VIEW fitness_productView AS
+SELECT product_name, category, price, stock_quantity
+FROM products
+WHERE category = 'Fitness';
+
+DROP VIEW fitness_productView;
+
+select * from fitness_productView;
+
+CREATE VIEW low_stockItem AS
+    SELECT product_id, product_name, price, stock_quantity
+FROM products
+WHERE stock_quantity <= 30;
+
+SELECT * FROM low_stockItem;
+
+
+-- PROCEDURE
+
+SELECT * FROM products;
+
+-- for inserting an value
+-- insert into products () VALUES ();
+CREATE PROCEDURE addValue_products(a_product_name VARCHAR (100), a_category TEXT, a_price NUMERIC (10,2), a_stock_quantity INT, a_is_available BOOLEAN, a_added_on DATE)
+LANGUAGE plpgsql
+AS $$
+    BEGIN
+       INSERT INTO products (product_name, category, price, stock_quantity, is_available, added_on) VALUES (a_product_name, a_category, a_price, a_stock_quantity, a_is_available, a_added_on);
+
+       RAISE NOTICE 'Product added successfully!';
+    END;
+    $$;
+
+CALL addValue_products('Laptop', 'Electronics', 50000.12, 10, true, '2026-12-22');
+
+
+CALL addValue_products('Pen', 'Stationary', 300.5, 4, false, '2026-12-14');
+SELECT * FROM products;
+
+
