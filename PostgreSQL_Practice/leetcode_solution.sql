@@ -72,3 +72,13 @@ where low_fats = 'Y' AND recyclable = 'Y';
 -- ON w1.recordDate - w2.recordDate = 1
 -- WHERE w1.temperature > w2.temperature;
 
+-- SELECT
+--     f1.machine_id,
+--     ROUND(AVG(f2.timestamp - f1.timestamp)::NUMERIC, 3) AS processing_time
+-- FROM Activity f1
+-- JOIN Activity f2
+--     ON f1.machine_id = f2.machine_id
+--     AND f1.process_id = f2.process_id
+--     AND f1.activity_type = 'start'
+--     AND f2.activity_type = 'end'
+-- GROUP BY f1.machine_id;

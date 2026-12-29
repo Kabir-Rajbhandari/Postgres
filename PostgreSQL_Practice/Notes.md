@@ -136,3 +136,37 @@ PostgreSQL is a SQL database which basically organize data in a structure way.
 - RIGHT JOIN
 - FULL JOIN
 - CROSS JOIN
+
+### VIEWS
+- A view is a virtual table based on a SQL query. It does not store actual data, but shows results when accessed - just like a saved query.
+- Why use views?
+  - Simplify Complex Queries: Save a long query and access it like a table
+  - Reuse Logic: No need to rewrite JOINS or filters again and again
+  - Security: Expose only selected columns instead of giving full access to the table
+  - Abstraction: Hide table complexity for front-end/dashboard users
+  - Maintainability: If logic changes, update the view once changes reflect everywhere
+- Syntax for creating views:
+  - CREATE VIEW <view_name> AS 
+    SELECT col1, col2
+    FROM <tbl_name>
+    WHERE conditions;
+
+### Procedures
+- A procedure is a block of SQL code that performs a series of operations - like inserting, deleting, updating or selecting data - and is sorted in the database.
+- "Basically think of it like a function in programming"- once defined, can call it again and again without rewriting the logic.
+- Benefits
+  - Reusability: Write once, use many times
+  - Security: Logic is stored in DB, no need to give direct access to all tables
+  - Faster execution: Compiled and stored on the DB server
+  - Encapsulation: Hide complex logic in one callable block
+  - Multi-step operations: Perform multiple queries like insert + update + log creation in one
+- Syntax for creating procedures
+  - CREATE PROCEDURE procedure_name(param1 datatype, param2 datatype)
+    LANGUAGE plpgsql 
+    AS $$ 
+    BEGIN
+    -- SQL logic here
+    END;
+    $$;
+    
+    CALL procedure_name(value1, value2);
