@@ -82,3 +82,31 @@ where low_fats = 'Y' AND recyclable = 'Y';
 --     AND f1.activity_type = 'start'
 --     AND f2.activity_type = 'end'
 -- GROUP BY f1.machine_id;
+
+
+-- SELECT e.name, b.bonus
+-- FROM Employee e
+-- LEFT JOIN Bonus b
+-- ON e.empId = b.empID
+-- WHERE b.bonus is NULL or b.bonus < 1000
+-- ORDER BY b.bonus;
+
+
+-- SELECT s.student_id, s.student_name, sub.subject_name, COUNT (e.student_id) as attended_exams
+-- FROM Students s
+-- CROSS JOIN Subjects sub
+-- LEFT JOIN Examinations e
+-- ON e.student_id = s.student_id
+-- AND e.subject_name = sub.subject_name
+-- GROUP BY s.student_id, s.student_name, sub.subject_name
+-- ORDER BY s.student_id, s.student_name, sub.subject_name;
+
+
+-- SELECT e1.name
+-- FROM Employee e1
+-- WHERE e1.id IN (
+--     SELECT e2.managerId
+--     FROM Employee e2
+--     GROUP BY e2.managerId
+--     HAVING COUNT (e2.id) >= 5
+-- );
